@@ -547,7 +547,7 @@
     }
 
     // Post-Treatment Care & Tips
-    #care-and-tips-tab article {
+    #post-treatment-care-tips-tab article {
         > ul:not(:last-child) {
             margin-bottom: 24px;
         }
@@ -618,7 +618,7 @@
     }
 
     // FAQs
-    #faq-tab article:not(:last-child) {
+    #faqs-tab article:not(:last-child) {
         margin-bottom: 40px;
 
         h2 {
@@ -675,7 +675,7 @@
     }
 
     // Schedule & Set Reminders: text column next to the app badges
-    #schedule-reminders-tab article > p {
+    #schedule-set-reminders-tab article > p {
         max-width: 490px;
     }
 
