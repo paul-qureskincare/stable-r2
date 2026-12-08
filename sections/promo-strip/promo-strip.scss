@@ -517,4 +517,180 @@
             }
         }
     }
+
+    // .promo-strip--mi-hair
+    // Figma: the photo, title, button and offer sit on the container's content box;
+    // the photo is tied to the title, so the hand never runs under the text.
+    &--mi-hair {
+        --mi-hair-title-w: 340px;
+        --mi-hair-btn-w: 226px;
+        --mi-hair-gap: 30px;
+        --mi-hair-end: 105px;
+
+        overflow: hidden;
+        background: #f6f6f7;
+
+        .container {
+            display: block;
+            max-width: 1172px;
+            min-height: 150px;
+            padding-top: 0;
+            padding-bottom: 0;
+
+            @include lg {
+                max-width: none;
+            }
+
+            @include sm {
+                min-height: 224px;
+                padding: 0;
+            }
+        }
+
+        .mi-hair-photo {
+            inset: 0 auto auto;
+            right: calc(var(--bs-gutter-x) * 0.5 + var(--mi-hair-end) + var(--mi-hair-btn-w) + var(--mi-hair-gap) + var(--mi-hair-title-w) - 106px);
+            width: 618.5px;
+            height: 150px;
+
+            @include sm {
+                right: auto;
+                left: 0;
+                width: 221px;
+                height: 224px;
+            }
+        }
+
+        article {
+            display: flex;
+            gap: 0 var(--mi-hair-gap);
+            align-items: center;
+            justify-content: flex-end;
+            max-width: none;
+            min-height: 150px;
+            margin: 0;
+            padding-right: var(--mi-hair-end);
+
+            @include sm {
+                position: relative;
+                display: block;
+                width: 219px;
+                min-height: 224px;
+                margin-left: min(calc(50% - 38.5px), calc(100% - 223px)); // keep the serum on narrow phones
+                padding: 22px 0 0;
+                text-align: center;
+            }
+        }
+
+        h3 {
+            position: relative;
+            top: 4px; // Canela sits 4px higher at 38px than in Figma
+            flex-shrink: 0;
+            width: var(--mi-hair-title-w);
+            color: #212428;
+            font-size: 38px;
+            line-height: 42px;
+            text-align: center;
+
+            @include md {
+                top: 0;
+                font-size: 28px;
+                line-height: 32px;
+            }
+
+            @include sm {
+                width: auto;
+            }
+        }
+
+        .btn {
+            flex-shrink: 0;
+            width: var(--mi-hair-btn-w);
+            padding: 17px 0;
+            font-weight: 500;
+
+            @include md {
+                margin-top: 0;
+                padding: 7px 0;
+                font-size: 18px;
+                font-weight: 600;
+                line-height: 22px;
+            }
+
+            @include sm {
+                margin-top: 14px;
+            }
+        }
+
+        .mi-hair-offer {
+            position: absolute;
+            top: 0;
+            right: calc(var(--bs-gutter-x) * 0.5);
+            bottom: 0;
+            width: 158px;
+
+            @include sm {
+                inset: 0;
+                width: auto;
+            }
+
+            span {
+                position: absolute;
+                right: 32px;
+                bottom: 9px;
+                display: flex;
+                align-items: center;
+                justify-content: flex-end;
+                width: 126px;
+                height: 25px;
+                padding-right: 42.5px;
+                color: #fff;
+                font-size: 14px;
+                font-weight: 600;
+                line-height: 16px;
+                text-transform: uppercase;
+                white-space: nowrap;
+                border-radius: 23.764px 11.882px 0 23.764px;
+                background: #ff5429;
+
+                @include sm {
+                    top: 187px;
+                    right: auto;
+                    bottom: auto;
+                    left: 109px;
+                    width: 95.44px;
+                    height: 22.27px;
+                    padding-right: 25.5px;
+                    font-size: 12px;
+                    line-height: 14px;
+                    border-radius: 21.209px 10.604px 0 21.209px;
+                }
+            }
+
+            s {
+                margin-right: 0.44em;
+            }
+
+            picture {
+                inset: 0 1px auto auto;
+                z-index: 1;
+                width: 69px;
+                height: 150px;
+
+                @include sm {
+                    top: 134px;
+                    right: auto;
+                    left: 182px;
+                    width: 41px;
+                    height: 90px;
+                }
+            }
+        }
+
+        @include md {
+            --mi-hair-title-w: 219px;
+            --mi-hair-btn-w: 154px;
+            --mi-hair-gap: 24px;
+        }
+    }
 }
