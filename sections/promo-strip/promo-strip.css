@@ -249,6 +249,88 @@
 .promo-strip--bf-bundles article .btn {
   grid-column: 3;
 }
+.promo-strip--mi-hair {
+  --mi-hair-title-w: 340px;
+  --mi-hair-btn-w: 226px;
+  --mi-hair-gap: 30px;
+  --mi-hair-end: 105px;
+  overflow: hidden;
+  background: #f6f6f7;
+}
+.promo-strip--mi-hair .container {
+  display: block;
+  max-width: 1172px;
+  min-height: 150px;
+  padding-top: 0;
+  padding-bottom: 0;
+}
+.promo-strip--mi-hair .mi-hair-photo {
+  inset: 0 auto auto;
+  right: calc(var(--bs-gutter-x) * .5 + var(--mi-hair-end) + var(--mi-hair-btn-w) + var(--mi-hair-gap) + var(--mi-hair-title-w) - 106px);
+  width: 618.5px;
+  height: 150px;
+}
+.promo-strip--mi-hair article {
+  display: flex;
+  gap: 0 var(--mi-hair-gap);
+  align-items: center;
+  justify-content: flex-end;
+  max-width: none;
+  min-height: 150px;
+  margin: 0;
+  padding-right: var(--mi-hair-end);
+}
+.promo-strip--mi-hair h3 {
+  position: relative;
+  top: 4px;
+  flex-shrink: 0;
+  width: var(--mi-hair-title-w);
+  color: #212428;
+  font-size: 38px;
+  line-height: 42px;
+  text-align: center;
+}
+.promo-strip--mi-hair .btn {
+  flex-shrink: 0;
+  width: var(--mi-hair-btn-w);
+  padding: 17px 0;
+  font-weight: 500;
+}
+.promo-strip--mi-hair .mi-hair-offer {
+  position: absolute;
+  top: 0;
+  right: calc(var(--bs-gutter-x) * .5);
+  bottom: 0;
+  width: 158px;
+}
+.promo-strip--mi-hair .mi-hair-offer span {
+  position: absolute;
+  right: 32px;
+  bottom: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  width: 126px;
+  height: 25px;
+  padding-right: 42.5px;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 16px;
+  text-transform: uppercase;
+  white-space: nowrap;
+  border-radius: 23.764px 11.882px 0 23.764px;
+  background: #ff5429;
+}
+.promo-strip--mi-hair .mi-hair-offer s {
+  margin-right: .44em;
+}
+.promo-strip--mi-hair .mi-hair-offer picture {
+  inset: 0 1px auto auto;
+  z-index: 1;
+  width: 69px;
+  height: 150px;
+}
 @media screen and (max-width:1199px) {
   .promo-strip--blue-plus .free-gift {
     top: auto;
@@ -297,6 +379,11 @@
     display: none;
   }
 }
+@media screen and (max-width:1120px) {
+  .promo-strip--mi-hair .container {
+    max-width: none;
+  }
+}
 @media screen and (max-width:991px) {
   .promo-strip--blue-plus {
     background: #f4f4f4;
@@ -334,6 +421,23 @@
   }
   .promo-strip--bf-bundles article .btn {
     display: none;
+  }
+  .promo-strip--mi-hair h3 {
+    top: 0;
+    font-size: 28px;
+    line-height: 32px;
+  }
+  .promo-strip--mi-hair .btn {
+    margin-top: 0;
+    padding: 7px 0;
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 22px;
+  }
+  .promo-strip--mi-hair {
+    --mi-hair-title-w: 219px;
+    --mi-hair-btn-w: 154px;
+    --mi-hair-gap: 24px;
   }
 }
 @media screen and (max-width:767px) {
@@ -417,6 +521,54 @@
   .promo-strip--bf-bundles article p {
     align-self: unset;
     max-width: none;
+  }
+  .promo-strip--mi-hair .container {
+    min-height: 224px;
+    padding: 0;
+  }
+  .promo-strip--mi-hair .mi-hair-photo {
+    right: auto;
+    left: 0;
+    width: 221px;
+    height: 224px;
+  }
+  .promo-strip--mi-hair article {
+    position: relative;
+    display: block;
+    width: 219px;
+    min-height: 224px;
+    margin-left: min(50% - 38.5px, 100% - 223px);
+    padding: 22px 0 0;
+    text-align: center;
+  }
+  .promo-strip--mi-hair h3 {
+    width: auto;
+  }
+  .promo-strip--mi-hair .btn {
+    margin-top: 14px;
+  }
+  .promo-strip--mi-hair .mi-hair-offer {
+    inset: 0;
+    width: auto;
+  }
+  .promo-strip--mi-hair .mi-hair-offer span {
+    top: 187px;
+    right: auto;
+    bottom: auto;
+    left: 109px;
+    width: 95.44px;
+    height: 22.27px;
+    padding-right: 25.5px;
+    font-size: 12px;
+    line-height: 14px;
+    border-radius: 21.209px 10.604px 0 21.209px;
+  }
+  .promo-strip--mi-hair .mi-hair-offer picture {
+    top: 134px;
+    right: auto;
+    left: 182px;
+    width: 41px;
+    height: 90px;
   }
 }
 @media(hover:hover) {
