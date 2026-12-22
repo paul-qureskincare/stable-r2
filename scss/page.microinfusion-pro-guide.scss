@@ -1,0 +1,931 @@
+// Sections styles on current page
+@use "@sections/intro-section/intro-section" as *;
+@use "@sections/guide-menu/guide-menu" as *;
+@use "@sections/guide-content/guide-content" as *;
+
+// Styles for current page only
+@use "@root/mixins" as *;
+
+.page\.microinfusion-pro-guide {
+    // .across-image-banner--reverse
+    .across-image-banner--reverse {
+        .container {
+            @include banner-height(450, 1440);
+
+            @include sm {
+                @include banner-height(380, 375);
+            }
+        }
+
+        article {
+            gap: 0;
+            max-width: 480px;
+            padding-top: 30px;
+            padding-bottom: 30px;
+            color: #212428;
+
+            @media screen and (min-width: 1200px) {
+                margin-right: 30px;
+            }
+
+            @include xl {
+                margin-right: 110px;
+            }
+
+            @include md {
+                max-width: 340px;
+                margin-right: 80px;
+            }
+
+            @include sm {
+                max-width: none;
+                margin-right: 0;
+                color: #fff;
+            }
+
+            h1 {
+                max-width: 9.2em;
+                margin-bottom: 32px;
+                line-height: 1.13;
+
+                @include sm {
+                    margin-bottom: 24px;
+                    line-height: 36px;
+                }
+            }
+
+            h6 {
+                margin-bottom: 12px;
+
+                & + p {
+                    margin-top: 0;
+                }
+            }
+
+            p {
+                max-width: 307px;
+                margin-bottom: 0;
+
+                @include sm {
+                    max-width: 210px;
+                }
+            }
+        }
+
+        picture {
+            @include sm {
+                &::after {
+                    position: absolute;
+                    inset: 0;
+                    background: linear-gradient(to top, rgb(0 0 0 / 65%) 27.855%, rgb(0 0 0 / 0%) 70.921%);
+                    content: "";
+                }
+            }
+        }
+
+        figure {
+            right: -22px;
+            bottom: -64px;
+            width: 100px;
+
+            @media screen and (max-width: 1399px) {
+                right: 16px;
+            }
+
+            @include md {
+                width: 85px;
+            }
+
+            @include sm {
+                right: 21px;
+                bottom: -40px;
+                width: 70px;
+            }
+
+            img {
+                display: block;
+            }
+        }
+    }
+
+    // .intro-section
+    .intro-section {
+        .container {
+            max-width: 1172px;
+        }
+
+        article {
+            padding: 32px;
+            color: #212428;
+
+            @include md {
+                padding: 0;
+            }
+        }
+
+        p {
+            line-height: 22px;
+
+            & + p {
+                margin-top: 22px;
+            }
+        }
+    }
+
+    // .shopify-section--guide-menu
+    .shopify-section--guide-menu {
+        max-width: 366px;
+
+        @media screen and (min-width: 1400px) {
+            margin-left: max(0px, calc((100% - 1172px) / 2));
+        }
+    }
+
+    // .guide-menu
+    .guide-menu {
+        color: #212428;
+
+        &__list {
+            p {
+                margin-bottom: 32px;
+                font-size: 20px;
+                line-height: 24px;
+            }
+
+            li:first-child button {
+                height: 47px;
+                padding-top: 0;
+                padding-bottom: 24px;
+            }
+
+            button {
+                height: 65px;
+                padding: 0 6px;
+                color: inherit;
+                font-size: 20px;
+                line-height: 24px;
+
+                &::after {
+                    transform: none;
+                }
+            }
+        }
+    }
+
+    // .shopify-section--guide-content
+    .shopify-section--guide-content {
+        @media screen and (min-width: 992px) {
+            max-width: calc(100% - (366px + 60px));
+        }
+
+        @media screen and (min-width: 1200px) {
+            max-width: calc(100% - (calc((100% - 1172px) / 2) + 366px + 60px));
+        }
+    }
+
+    // .guide-content
+    .guide-content {
+        color: #212428;
+
+        .accordion {
+            & > .accordion-button {
+                height: 87px;
+                line-height: 24px;
+
+                &::after {
+                    transform: rotate(90deg);
+                }
+
+                &[aria-expanded="true"]::after {
+                    transform: rotate(-90deg);
+                }
+            }
+
+            & > .accordion-collapse {
+                @include md {
+                    padding: 0 6px 32px;
+                }
+            }
+        }
+
+        article {
+            line-height: 22px;
+
+            @media screen and (min-width: 1400px) {
+                max-width: 730px;
+            }
+
+            h2 {
+                font-size: 28px;
+                line-height: 32px;
+
+                &:not(:last-child) {
+                    margin-bottom: 40px;
+                }
+            }
+
+            > ul {
+                &:not(:last-child) {
+                    margin-bottom: 22px;
+                }
+
+                li {
+                    padding-left: 3px;
+                }
+            }
+
+            > p {
+                &:not(:last-child) {
+                    margin-bottom: 22px;
+                }
+
+                & + ul {
+                    margin-top: 0;
+                }
+            }
+
+            strong {
+                font-weight: 600;
+            }
+
+        }
+
+        .c-note {
+            &--info,
+            &--warning {
+                padding: 18px 16px 16px 44px;
+                line-height: 20px;
+
+                &::before {
+                    top: 19px;
+                    left: 16px;
+                }
+            }
+
+            p {
+                margin-bottom: 0;
+
+                & + p {
+                    margin-top: 0;
+
+                    @include md {
+                        margin-top: 20px;
+                    }
+                }
+            }
+        }
+
+        // Video «Watch: How To Use»
+        .c-wistia {
+            float: none;
+            width: 335px;
+            max-width: 100%;
+            margin: 0;
+
+            @include md {
+                width: 100%;
+            }
+
+            figure img {
+                width: 100%;
+                height: 231px;
+                object-fit: cover;
+            }
+        }
+
+        &__video {
+            margin-bottom: 32px;
+        }
+
+        // .c-step-by-step
+        .c-step-by-step {
+            @media screen and (min-width: 1200px) {
+                max-width: 746px;
+            }
+
+            @media screen and (min-width: 1400px) {
+                max-width: 730px;
+            }
+
+            margin-bottom: 0;
+
+            @include sm {
+                padding-top: 0;
+                border-top: 0;
+            }
+
+            &:not(:first-child) {
+                margin-top: 40px;
+
+                @include md {
+                    margin-top: 0;
+                }
+            }
+
+            &__title {
+                margin-bottom: 32px;
+                line-height: 24px;
+            }
+
+            &__item {
+                align-items: stretch;
+
+                article {
+                    display: flex;
+                    flex-direction: column;
+                    justify-content: center;
+                    gap: 16px;
+                    padding: 24px 32px;
+
+                    @include sm {
+                        justify-content: flex-start;
+                        padding: 24px;
+                    }
+                }
+
+                h6 {
+                    margin-bottom: 8px;
+                    font-size: 20px;
+                    line-height: 24px;
+
+                    small {
+                        display: block;
+                        margin-top: 6px;
+                        color: #b5b6b7;
+                        font-size: 16px;
+                        font-weight: 600;
+                        line-height: 20px;
+                        text-transform: uppercase;
+                    }
+                }
+
+                article > p:not(:last-child),
+                article > p {
+                    margin: 0;
+                }
+
+                ol {
+                    margin: 0;
+                    padding-left: 27px;
+
+                    &:not(:last-child) {
+                        margin-bottom: 0;
+                    }
+
+                    li {
+                        min-height: 0;
+                        padding-left: 0;
+                        list-style: decimal;
+
+                        &:not(:last-child) {
+                            margin-bottom: 0;
+                        }
+
+                        &::before {
+                            content: none;
+                        }
+                    }
+                }
+
+                // «After treatment:» + list without a gap
+                p:not(:first-of-type) + ol {
+                    margin-top: -16px;
+                }
+            }
+        }
+
+        article {
+            h6 {
+                margin-bottom: 24px;
+                font-weight: 500;
+                line-height: 22px;
+
+                & + p {
+                    margin-top: 0;
+                }
+
+                // Title with trimmed line box (text-box-trim in Figma)
+                &.guide-content__trim {
+                    margin-top: -5px;
+                    margin-bottom: 18px;
+                }
+            }
+
+            hr {
+                max-width: none;
+                height: 0;
+                margin: 32px 0;
+                border: 0;
+                border-top: 1px solid #dfe0e0;
+
+                // On mobile the accordion border closes the tab instead
+                &:last-child {
+                    @include md {
+                        display: none;
+                    }
+                }
+            }
+
+            // Numbered list «It works in two ways»
+            ol {
+                margin-top: 0;
+
+                li {
+                    padding-left: 36px;
+
+                    &:not(:last-child) {
+                        margin-bottom: 24px;
+                    }
+
+                    &::before {
+                        font-size: 16px;
+                        font-weight: 500;
+                        line-height: 22px;
+                        border-width: 1.2px;
+                    }
+                }
+            }
+        }
+
+        article .c-note {
+            max-width: 500px;
+        }
+
+        .c-note {
+            &--info {
+                padding: 14px 12px 12px 36px;
+
+                &::before {
+                    top: 14px;
+                }
+            }
+
+            p + p {
+                margin-top: 20px;
+            }
+
+            a {
+                color: #91baec;
+                font-weight: 600;
+                text-decoration: none;
+
+                &:hover {
+                    text-decoration: underline;
+                }
+            }
+        }
+
+        // Extra blank line between paragraphs
+        &__gap {
+            padding-top: 22px;
+        }
+
+        // .c-faq-accordion
+        .c-faq-accordion {
+            @media screen and (min-width: 1200px) {
+                max-width: 746px;
+            }
+
+            @media screen and (min-width: 1400px) {
+                max-width: 730px;
+            }
+
+            &__list {
+                padding: 0;
+            }
+
+            &__header button {
+                min-height: 0;
+                padding: 24px 16px;
+                line-height: 20px;
+            }
+
+            &__content {
+                padding: 0 16px 24px;
+
+                p:not(:last-child),
+                ul:not(:last-child) {
+                    margin-bottom: 20px;
+                }
+
+                ul {
+                    padding-left: 24px;
+
+                    li {
+                        list-style: disc;
+                    }
+                }
+
+                p:has(+ ul) {
+                    margin-bottom: 0;
+                }
+            }
+
+            &__ask-us {
+                margin-top: 32px;
+            }
+        }
+    }
+
+    // Before Your Treatment: smaller gap under the accordion title, note on the full width
+    #before-your-treatment-tab .accordion > .accordion-collapse {
+        @include md {
+            margin-top: -6px;
+        }
+    }
+
+    #before-your-treatment-tab article .c-note {
+        max-width: none;
+        margin-top: 40px;
+
+        @include md {
+            margin-top: 26px;
+        }
+
+        p + p {
+            margin-top: 0;
+        }
+    }
+
+    // Quick Start: «Before your start» list and the video side by side
+    #quick-start-guide-tab article:has(.c-wistia) {
+        @include md {
+            margin-bottom: 0;
+        }
+
+        // The desktop video follows the list in the markup
+        > ul:not(:last-child) {
+            margin-bottom: 0;
+        }
+
+        // Narrow content column: the video goes under the list
+        @media screen and (min-width: 992px) and (max-width: 1199px) {
+            .c-wistia {
+                margin-top: 32px;
+            }
+        }
+
+        @media screen and (min-width: 1200px) {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            grid-template-rows: auto auto 1fr;
+            column-gap: 60px;
+
+            h2 {
+                grid-column: 1 / -1;
+            }
+
+            > p,
+            > ul {
+                grid-column: 1;
+            }
+
+            .c-wistia {
+                grid-row: 2 / 4;
+                grid-column: 2;
+                align-self: start;
+                width: auto;
+            }
+        }
+    }
+
+    // Quick Start on mobile: video above the list, dividers around the steps
+    #quick-start-guide-tab {
+        // One video for the accordion (≤991px), one beside the list for the tabs
+        .c-wistia.guide-content__video {
+            margin-bottom: 32px;
+
+            @media screen and (min-width: 992px) {
+                display: none;
+            }
+
+            // Full width of the tab, outside the 6px side padding of the opened accordion
+            @include md {
+                width: calc(100% + 12px);
+                max-width: none;
+                margin-left: -6px;
+            }
+        }
+
+        .c-wistia.guide-content__video-desktop {
+            @include md {
+                display: none;
+            }
+        }
+
+        .c-step-by-step {
+            @include sm {
+                margin-top: 32px;
+                padding-top: 32px;
+                border-top: 1px solid #dfe0e0;
+            }
+        }
+
+        // «After your treatment» list under the steps, accordion only
+        .guide-content__aftercare {
+            @media screen and (min-width: 992px) {
+                display: none;
+            }
+
+            hr {
+                margin: 32px 0;
+            }
+
+            h6 {
+                font-size: 20px;
+                line-height: 24px;
+            }
+        }
+    }
+
+    // Quick Start, step 1 on desktop: 16px between the title and the text (24px in the other steps)
+    #quick-start-guide-tab .c-step-by-step__item[data-index="1"] h6 {
+        @media screen and (min-width: 768px) {
+            margin-bottom: 0;
+        }
+    }
+
+    // Post-Treatment Care & Tips
+    #post-treatment-care-tips-tab article {
+        > ul:not(:last-child) {
+            margin-bottom: 24px;
+        }
+
+        > p:not(:last-child) {
+            margin-bottom: 32px;
+        }
+
+        // «Continue using…», «Avoid:» and the list are one text block in Figma
+        > p:not(:last-child):has(+ p),
+        > p:not(:last-child):has(+ ul) {
+            margin-bottom: 22px;
+        }
+
+        > p + .c-note {
+            margin-top: -8px;
+        }
+
+        > .c-note:not(:last-child) {
+            margin-bottom: 32px;
+        }
+    }
+
+    // Serum Ingredients & Information: «View full ingredient lists» link under the text
+    #serum-ingredients-information-tab {
+        article:not(:last-child) {
+            margin-bottom: 40px;
+        }
+
+        .serum-ingredients-list {
+            gap: 24px;
+
+            // Same width as the text column above
+            @media screen and (min-width: 1400px) {
+                max-width: 730px;
+            }
+
+            // Serum card on the full column width
+            ul {
+                align-self: stretch;
+            }
+
+            li {
+                flex: 1 1 0;
+                grid-template: auto auto / 68px 1fr;
+                gap: 6px 16px;
+                padding: 16px;
+            }
+
+            picture {
+                align-self: center;
+            }
+
+            img {
+                width: 68px;
+                height: 95px;
+            }
+
+            p:first-of-type {
+                align-self: end;
+                font-size: 18px;
+                line-height: 22px;
+            }
+
+            p:last-of-type {
+                align-self: start;
+                font-size: 16px;
+                line-height: 20px;
+            }
+
+            a {
+                font-size: 16px;
+                line-height: 20px;
+            }
+        }
+    }
+
+    // Ingredient list popup: a card 829 wide on desktop and 327 × 567 on mobile, as in Figma
+    #serumIngredientsPopup {
+        width: min(829px, calc(100% - 48px));
+        color: #212428;
+
+        @include sm {
+            min-height: min(567px, calc(100% - 48px));
+        }
+
+        .c-dialog__content {
+            padding: 40px 16px 32px;
+        }
+
+        .c-dialog__close {
+            top: 8px;
+            right: 8px;
+        }
+
+        // Article styles of .guide-content (width, gaps) do not apply inside the popup
+        article,
+        article:not(:last-child) {
+            max-width: none;
+            margin-bottom: 24px;
+            font-size: 16px;
+            line-height: 20px;
+
+            p {
+                margin: 0;
+            }
+        }
+
+        .c-note {
+            max-width: none;
+            padding: 16px;
+            font-size: 14px;
+            line-height: 18px;
+        }
+    }
+
+    // FAQs
+    #faqs-tab article:not(:last-child) {
+        margin-bottom: 40px;
+
+        h2 {
+            margin-bottom: 0;
+        }
+    }
+
+    // Learn About Your Device: «How it works» list and the device diagram
+    #learn-about-your-device-tab article > p:has(+ .guide-device) {
+        margin-bottom: 40px;
+
+        @include xl {
+            margin-bottom: 32px;
+        }
+    }
+
+    .guide-device {
+        display: flex;
+        gap: 26px;
+        align-items: flex-start;
+
+        @include xl {
+            flex-direction: column;
+            gap: 32px;
+        }
+
+        &__text {
+            flex: 0 1 373px;
+
+            @include xl {
+                flex-basis: auto;
+            }
+        }
+
+        // .guide-content article picture floats by default
+        picture {
+            float: none;
+            flex: 0 0 331px;
+            width: 331px;
+            max-width: 100%;
+            margin: 35px 0 0;
+
+            @include xl {
+                flex-basis: auto;
+                margin: 0;
+            }
+
+            img {
+                width: 100%;
+                height: auto;
+                border-radius: 0;
+            }
+        }
+    }
+
+    // Schedule & Set Reminders: text column next to the app badges
+    #schedule-set-reminders-tab article > p {
+        max-width: 490px;
+    }
+
+    // Shown in the accordion (≤991px) only, as in the mobile frame
+    .guide-content__accordion-only {
+        @media screen and (min-width: 992px) {
+            display: none;
+        }
+    }
+
+    // Safety Precautions
+    #safety-precautions-tab article {
+        > p:not(:last-child),
+        > ul:not(:last-child) {
+            margin-bottom: 24px;
+        }
+
+        .c-note {
+            margin-top: 0;
+        }
+
+        hr {
+            margin-top: 24px;
+        }
+    }
+
+    // Where to Use: text and note on the left, scalp zones on the right (on mobile: text, zones, note)
+    .guide-where {
+        display: grid;
+        grid-template-areas:
+            "text diagram"
+            "note diagram";
+        grid-template-rows: auto 1fr;
+        grid-template-columns: minmax(0, 1fr) 265px;
+        gap: 0 60px;
+
+        @include xl {
+            grid-template-areas:
+                "text"
+                "diagram"
+                "note";
+            grid-template-columns: minmax(0, 1fr);
+            gap: 32px;
+        }
+
+        &__text {
+            grid-area: text;
+
+            p:not(:last-child) {
+                margin-bottom: 22px;
+            }
+        }
+
+        // «Do not stamp directly over» list: desktop only, the note repeats it on mobile
+        &__list {
+            @include md {
+                display: none;
+            }
+
+            p:not(:last-child) {
+                margin-bottom: 0;
+            }
+
+            ul {
+                margin: 0;
+            }
+
+            li {
+                padding-left: 3px;
+            }
+        }
+
+        // .guide-content article picture floats by default
+        &__diagram {
+            float: none;
+            grid-area: diagram;
+            align-self: start;
+            justify-self: center;
+            width: 265px;
+            max-width: 100%;
+            margin: 0;
+
+            img {
+                width: 100%;
+                height: auto;
+                border-radius: 0;
+            }
+        }
+
+        .c-note {
+            grid-area: note;
+            align-self: start;
+            max-width: 400px;
+            margin-top: 24px;
+
+            @include xl {
+                max-width: none;
+                margin-top: 0;
+            }
+
+            // Overrides the 20px of .guide-content .c-note on mobile
+            &.c-note--warning p + p {
+                margin-top: 0;
+            }
+        }
+    }
+}
